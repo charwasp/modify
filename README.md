@@ -26,9 +26,11 @@ you need to sign it with the same key.
 
 For advanced users, there are some environment variables that you can set to customize the patching process:
 
+- `APK_DIR`,
 - `JAVA_COMMAND`,
 - `APKEDITOR_COMMAND`,
 - `APKTOOL_COMMAND`,
+- `APKSIGNER_COMMAND`,
 - `SIGNING_COMMAND`,
 - `IMAGEMAGICK_COMMAND`,
 - `REPLACEMENT_SERVER_URL`.

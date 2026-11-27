@@ -227,9 +227,8 @@ make_backup('AndroidManifest.xml')
 manifest_tree.write('decompiled/AndroidManifest.xml', encoding='utf-8', xml_declaration=True)
 replace_in_file('apktool.yml', [[re.compile(r'(renameManifestPackage: )null'), r'\1' + new_package_name]])
 
-# The default replacement is HTTP; recent releases explicitly prohibit cleartext
-# in both the application and network security configuration.
 if REPLACEMENT_SERVER_URL.startswith('http://'):
+	# allow cleartext network traffic for non-SSL HTTP server URL
 	for file_path in glob.glob('res/xml*/network_security_config.xml', root_dir='decompiled'):
 		replace_in_file(file_path, [['cleartextTrafficPermitted="false"', 'cleartextTrafficPermitted="true"']])
 
