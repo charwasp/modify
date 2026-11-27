@@ -8,7 +8,7 @@
 		apkeditor
 		openjdk
 		imagemagick
-		python3
+		(python3.withPackages (ps: [ ps.capstone ]))
 	];
 	shellHook = let
 		buildToolsVersion = "36.0.0";

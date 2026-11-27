@@ -14,7 +14,7 @@ Then, download the APK files yourself, and place them in the `apk` directory.
 If you downloaded an APKX file or an APKS file,
 just decompress it as a Zip file, and place the extracted APK files in the `apk` directory.
 
-Then, run the command `python modify.py`.
+Then, run `python -m pip install -r requirements.txt` followed by `python modify.py`.
 The patched APK will be saved as `modified.apk`.
 You can install it on your Android device (possibly alongside with the original app).
 
