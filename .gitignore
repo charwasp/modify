@@ -6,3 +6,4 @@ backup
 *.idsig
 *.jks
 *.jar
+__pycache__/

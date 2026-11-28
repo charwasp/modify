@@ -8,10 +8,10 @@
 		apkeditor
 		openjdk
 		imagemagick
-		python3
+		(python3.withPackages (ps: [ ps.capstone ]))
 	];
 	shellHook = let
-		buildToolsVersion = "36.0.0";
+		buildToolsVersion = "37.0.0";
 		androidComposition = androidenv.composeAndroidPackages {
 			buildToolsVersions = [ buildToolsVersion ];
 		};
