@@ -33,6 +33,7 @@ For advanced users, there are some environment variables that you can set to cus
 - `APKSIGNER_COMMAND`,
 - `SIGNING_COMMAND`,
 - `IMAGEMAGICK_COMMAND`,
+- `MIN_SDK_VERSION`,
 - `REPLACEMENT_SERVER_URL`.
 
 Look at the Python code yourself to see what they do

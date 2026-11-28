@@ -97,6 +97,9 @@ def png_size(path):
 JAVA_COMMAND = os.getenv('JAVA_COMMAND', 'java')
 APK_DIR = Path(os.getenv('APK_DIR', 'apk'))
 APKSIGNER_COMMAND = os.getenv('APKSIGNER_COMMAND', 'apksigner')
+MIN_SDK_VERSION = int(os.getenv('MIN_SDK_VERSION', '30'))
+if MIN_SDK_VERSION < 1:
+	raise ValueError('MIN_SDK_VERSION must be a positive API level')
 REPLACEMENT_SERVER_URL = os.getenv('REPLACEMENT_SERVER_URL', 'http://127.0.0.1:13839/i-am-so-happy/assets/')
 validate_url(REPLACEMENT_SERVER_URL)
 
@@ -204,6 +207,9 @@ android = '{' + android_ns + '}'
 manifest_tree = XMLTree.parse(backup_otherwise_original('AndroidManifest.xml'))
 manifest_root = manifest_tree.getroot()
 manifest_root.set('package', new_package_name)
+uses_sdk = manifest_root.find('uses-sdk')
+if uses_sdk is not None and uses_sdk.get(android + 'minSdkVersion') is not None:
+	uses_sdk.set(android + 'minSdkVersion', str(MIN_SDK_VERSION))
 for parent in manifest_root.iter():
 	for child in list(parent):
 		name = child.get(android + 'name', '')
@@ -225,7 +231,12 @@ for element in manifest_root.iter():
 			element.set(android + 'usesCleartextTraffic', 'true')
 make_backup('AndroidManifest.xml')
 manifest_tree.write('decompiled/AndroidManifest.xml', encoding='utf-8', xml_declaration=True)
-replace_in_file('apktool.yml', [[re.compile(r'(renameManifestPackage: )null'), r'\1' + new_package_name]])
+# Apktool restores SDK requirements from this metadata when rebuilding.
+replace_in_file('apktool.yml', [
+	[re.compile(r'(renameManifestPackage: )null'), r'\1' + new_package_name],
+	[re.compile(r'(minSdkVersion:[ \t]*)([\'\"]?)(\d+)\2'),
+	 lambda match: f'{match[1]}{match[2]}{MIN_SDK_VERSION}{match[2]}']
+])
 
 if REPLACEMENT_SERVER_URL.startswith('http://'):
 	# allow cleartext network traffic for non-SSL HTTP server URL
